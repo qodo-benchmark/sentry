@@ -1195,6 +1195,33 @@ class MonitorIncidentDetectorValidatorTest(BaseMonitorValidatorTestCase):
         assert not validator.is_valid()
         assert "dataSources" in validator.errors
 
+    def test_rejects_multiple_data_sources(self):
+        """Test that multiple data sources are rejected for cron monitors."""
+        # Create a condition group for testing
+        condition_group = DataConditionGroup.objects.create(
+            organization_id=self.organization.id,
+            logic_type=DataConditionGroup.Type.ANY,
+        )
+        data = self._get_valid_detector_data(
+            dataSources=[
+                {
+                    "name": "Test Monitor 1",
+                    "slug": "test-monitor-1",
+                    "config": self._get_base_config(),
+                },
+                {
+                    "name": "Test Monitor 2",
+                    "slug": "test-monitor-2",
+                    "config": self._get_base_config(),
+                },
+            ]
+        )
+        context = {**self.context, "condition_group": condition_group}
+        validator = self._create_validator(data, context=context)
+        assert not validator.is_valid()
+        assert "dataSources" in validator.errors
+        assert "Only one data source is allowed" in str(validator.errors["dataSources"])
+
     def test_create_detector_validates_data_source(self):
         condition_group = DataConditionGroup.objects.create(
             organization_id=self.organization.id,
