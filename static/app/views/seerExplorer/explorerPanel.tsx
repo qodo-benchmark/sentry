@@ -358,10 +358,16 @@ function ExplorerPanel({isVisible = false}: ExplorerPanelProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isPrintableChar = e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
 
-      if (e.key === 'Escape' && isPolling && !interruptRequested) {
+      if (
+        e.key === 'Escape' &&
+        isPolling &&
+        !interruptRequested &&
+        !isFileApprovalPending
+      ) {
         e.preventDefault();
         interruptRun();
       } else if (e.key === 'Escape') {
+        // Escape should always minimize when not interrupting
         e.preventDefault();
         setIsMinimized(true);
       } else if (isPrintableChar) {
@@ -559,8 +565,9 @@ function ExplorerPanel({isVisible = false}: ExplorerPanelProps) {
         onClear={() => setInputValue('')}
         onInputChange={handleInputChange}
         onInputClick={handleInputClick}
-        textAreaRef={textareaRef}
+        onInterrupt={interruptRun}
         onKeyDown={handleInputKeyDown}
+        textAreaRef={textareaRef}
         fileApprovalActions={
           isFileApprovalPending && fileApprovalIndex < fileApprovalTotalPatches
             ? {
