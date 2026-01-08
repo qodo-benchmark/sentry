@@ -154,7 +154,7 @@ function getAlertColors(theme: Theme, type: NonNullable<AlertProps['type']>) {
         background: theme.colors.green400,
         backgroundLight: theme.colors.green100,
         border: theme.colors.green200,
-        borderHover: theme.colors.green400,
+        borderHover: theme.colors.green300,
         color: theme.colors.green500,
       };
     case 'error':

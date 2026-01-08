@@ -82,7 +82,7 @@ const getPillValueStyle = ({type, theme}: {theme: Theme; type?: PillType}) => {
       `;
     case 'error':
       return css`
-        background: ${theme.red100};
+        background: ${theme.colors.red100};
         border: 1px solid ${theme.red300};
         margin: -1px;
       `;
