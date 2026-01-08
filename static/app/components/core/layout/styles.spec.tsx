@@ -1,13 +1,13 @@
 import {ThemeProvider} from '@emotion/react';
-import {ThemeFixture} from 'sentry-fixture/theme';
 
 import {act, renderHook} from 'sentry-test/reactTestingLibrary';
 
 import type {BreakpointSize} from 'sentry/utils/theme';
+import {lightTheme} from 'sentry/utils/theme/theme';
 
 import {useActiveBreakpoint, useResponsivePropValue, type Responsive} from './styles';
 
-const theme = ThemeFixture();
+const theme = lightTheme;
 
 // Mock window.matchMedia
 const mockMatchMedia = (matches: boolean) => ({
