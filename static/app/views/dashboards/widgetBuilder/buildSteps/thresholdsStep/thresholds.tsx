@@ -130,7 +130,7 @@ export function Thresholds({
         'aria-label': 'Second Maximum',
         error: errors?.max2,
       },
-      color: theme.colors.yellow400,
+      color: theme.colors.yellow500,
       unitOptions,
       unitSelectProps: {
         name: 'Second unit select',

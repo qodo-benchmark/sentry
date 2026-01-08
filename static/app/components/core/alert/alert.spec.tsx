@@ -18,7 +18,7 @@ describe('Alert', () => {
 
       expect(screen.queryByText('More stuff here')).not.toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', {name: 'Expand'}));
-      expect(screen.getByText('More stuff here')).toBeInTheDocument();
+      expect(screen.queryByText('More stuff here')).toBeInTheDocument();
     });
 
     it('renders expand text when defaultExpanded is true', () => {

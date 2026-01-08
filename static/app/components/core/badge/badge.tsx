@@ -15,7 +15,7 @@ function makeBadgeTheme(
   switch (props.type) {
     case 'alpha':
       return {
-        background: `linear-gradient(90deg, ${theme.pink300}, ${theme.colors.yellow400})`,
+        background: `linear-gradient(90deg, ${theme.pink300}, ${theme.colors.yellow500})`,
         color: theme.white,
       };
     case 'beta':

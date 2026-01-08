@@ -295,7 +295,7 @@ export function getMetricAlertChartOption(
             createStatusAreaSeries(areaColor, areaStart, areaEnd, minChartValue)
           );
 
-          if (areaColor === theme.colors.yellow400) {
+          if (areaColor === theme.colors.yellow500) {
             warningDuration += Math.abs(areaEnd - areaStart);
           } else {
             criticalDuration += Math.abs(areaEnd - areaStart);
