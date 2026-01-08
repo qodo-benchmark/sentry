@@ -13,7 +13,8 @@ import type {Actor} from 'sentry/types/core';
 import type {Group} from 'sentry/types/group';
 import type {Organization} from 'sentry/types/organization';
 import type {User} from 'sentry/types/user';
-import {useMutation} from 'sentry/utils/queryClient';
+import {useMutation, useQuery} from 'sentry/utils/queryClient';
+import {useApiQuery} from 'sentry/utils/queryClient';
 
 interface AssigneeSelectorProps {
   assigneeLoading: boolean;
@@ -30,6 +31,24 @@ export type OnAssignCallback = (
   assignee: User | Actor,
   suggestedAssignee?: SuggestedAssignee
 ) => void;
+
+/**
+ * Fetch assignee statistics for the given group
+ */
+export function useAssigneeStats({
+  organization,
+  group,
+}: {
+  group: Group;
+  organization: Organization;
+}) {
+  return useApiQuery<{assignmentCount: number; avgResponseTime: number}>(
+    [`/api/0/organizations/${organization.slug}/assigneeStats/${group.id}/`],
+    {
+      staleTime: 60000,
+    }
+  );
+}
 
 export function useHandleAssigneeChange({
   organization,
