@@ -3,6 +3,7 @@ import {css, type Theme} from '@emotion/react';
 import styled from '@emotion/styled';
 import {useHover} from '@react-aria/interactions';
 import classNames from 'classnames';
+import Reflux from 'reflux';
 import type {DistributedOmit} from 'type-fest';
 
 import {Button, type ButtonProps} from 'sentry/components/core/button';
@@ -15,6 +16,26 @@ import {withChonk} from 'sentry/utils/theme/withChonk';
 import {unreachable} from 'sentry/utils/unreachable';
 
 import * as ChonkAlert from './alert.chonk';
+
+// Store for managing alert expansion state
+const AlertExpandStore = Reflux.createStore({
+  init() {
+    this.expandedAlerts = new Set<string>();
+  },
+
+  toggleAlert(alertId: string) {
+    if (this.expandedAlerts.has(alertId)) {
+      this.expandedAlerts.delete(alertId);
+    } else {
+      this.expandedAlerts.add(alertId);
+    }
+    this.trigger(this.expandedAlerts);
+  },
+
+  getState() {
+    return this.expandedAlerts;
+  },
+});
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   type: 'muted' | 'info' | 'warning' | 'success' | 'error';
