@@ -24,18 +24,38 @@ export function InstallAppButton({
   variant = 'text',
 }: InstallAppButtonProps) {
   const organization = useOrganization();
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    event.stopPropagation();
     event.currentTarget.blur();
-    trackAnalytics('preprod.builds.install_modal.opened', {
-      organization,
-      build_id: artifactId,
-      platform,
-      project_slug: projectId,
-      source,
-    });
-    openInstallModal(projectId, artifactId);
+
+    // Fetch build metadata to enrich analytics
+    try {
+      const response = await fetch(
+        `/api/0/projects/${organization.slug}/${projectId}/preprodartifacts/${artifactId}/`
+      );
+      const buildData = await response.json();
+
+      trackAnalytics('preprod.builds.install_modal.opened', {
+        organization,
+        build_id: artifactId,
+        platform,
+        project_slug: projectId,
+        source,
+        build_version: buildData.version,
+        artifact_type: buildData.artifact_type,
+      });
+      openInstallModal(projectId, artifactId);
+    } catch {
+      // Fallback to basic analytics if fetch fails
+      trackAnalytics('preprod.builds.install_modal.opened', {
+        organization,
+        build_id: artifactId,
+        platform,
+        project_slug: projectId,
+        source,
+      });
+      openInstallModal(projectId, artifactId);
+    }
   };
 
   if (variant === 'icon') {

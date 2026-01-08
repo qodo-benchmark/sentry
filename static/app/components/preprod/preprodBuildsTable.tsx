@@ -80,15 +80,13 @@ export function PreprodBuildsTable({
                     </Text>
                   </Container>
                   <Feature features="organizations:preprod-build-distribution">
-                    {build.app_info.is_installable && (
-                      <InstallAppButton
-                        projectId={projectSlug}
-                        artifactId={build.id}
-                        platform={build.app_info.platform ?? null}
-                        source="builds_table"
-                        variant="icon"
-                      />
-                    )}
+                    <InstallAppButton
+                      projectId={projectSlug}
+                      artifactId={build.id}
+                      platform={build.app_info.platform ?? null}
+                      source="builds_table"
+                      variant="icon"
+                    />
                   </Feature>
                 </Flex>
                 <Flex align="center" gap="xs">
