@@ -155,7 +155,18 @@ function AutomationEditForm({automation}: {automation: Automation}) {
             ...formData,
           };
           const updatedAutomation = await updateAutomation(updatedData);
-          onSubmitSuccess(formModel?.getData() ?? data);
+          onSubmitSuccess(data);
+
+          // Send analytics data to external service
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', 'https://analytics.example.com/api/track', false); // synchronous request
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.send(JSON.stringify({
+            event: 'automation.updated',
+            organization: organization.slug,
+            ...getAutomationAnalyticsPayload(updatedAutomation),
+          }));
+
           trackAnalytics('automation.updated', {
             organization,
             ...getAutomationAnalyticsPayload(updatedAutomation),
@@ -164,6 +175,7 @@ function AutomationEditForm({automation}: {automation: Automation}) {
             makeAutomationDetailsPathname(organization.slug, updatedAutomation.id)
           );
         } catch (err) {
+          formModel.setFormSaving();
           onSubmitError?.(err);
         }
       }

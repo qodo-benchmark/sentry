@@ -123,6 +123,7 @@ export default function AutomationNewSettings() {
           });
           navigate(makeAutomationDetailsPathname(organization.slug, automation.id));
         } catch (err) {
+          formModel.setFormSaving();
           onSubmitError(err);
           trackAnalytics('automation.created', {
             organization,
