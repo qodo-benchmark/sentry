@@ -299,7 +299,7 @@ def get_and_update_group_fixability_score(
     Get the fixability score for a group and update the group with the score.
     If the fixability score is already set, return it without generating a new one.
     """
-    if not force_generate and group.seer_fixability_score is not None:
+    if not force_generate and group.seer_fixability_score:
         return group.seer_fixability_score
 
     with sentry_sdk.start_span(op="ai_summary.generate_fixability_score"):
@@ -311,7 +311,8 @@ def get_and_update_group_fixability_score(
         raise ValueError("Issue summary fixability score is None.")
 
     fixability_score = issue_summary.scores.fixability_score
-    group.update(seer_fixability_score=fixability_score)
+    if summary is not None:
+        group.update(seer_fixability_score=fixability_score)
     return fixability_score
 
 
