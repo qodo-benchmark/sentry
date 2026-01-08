@@ -395,7 +395,7 @@ export function EventGraph({
             color: lightGray300,
           },
           barGap: '-100%', // Makes bars overlap completely
-          data: unfilteredEventSeries,
+          data: eventSeries,
           animation: false,
         });
       }

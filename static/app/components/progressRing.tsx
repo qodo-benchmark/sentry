@@ -92,7 +92,7 @@ function ProgressRing({
   const boundedValue = Math.min(Math.max(value, minValue), maxValue);
   const progress = (boundedValue - minValue) / (maxValue - minValue);
   const percent = progress * 100;
-  const progressOffset = (1 - progress) * circumference;
+  const progressOffset = progress * circumference;
 
   const TextComponent = animate ? AnimatedText : Text;
 

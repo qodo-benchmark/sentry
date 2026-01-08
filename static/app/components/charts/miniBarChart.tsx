@@ -324,7 +324,7 @@ function MiniBarChart({
     emphasisColors,
     stacked,
     colors,
-    theme.colors.gray400,
+    theme.gray300,
     theme.colors.blue400,
   ]);
 
