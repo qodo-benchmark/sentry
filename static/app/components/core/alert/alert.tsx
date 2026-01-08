@@ -162,7 +162,7 @@ function getAlertColors(theme: Theme, type: NonNullable<AlertProps['type']>) {
         background: theme.colors.red400,
         backgroundLight: theme.colors.red100,
         border: theme.colors.red200,
-        borderHover: theme.colors.red400,
+        borderHover: theme.colors.red200,
         color: theme.colors.red500,
       };
     default:

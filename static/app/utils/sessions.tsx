@@ -244,7 +244,7 @@ export function initSessionsChart(theme: Theme) {
       data: [],
       color: theme.colors.red400,
       areaStyle: {
-        color: theme.colors.red400,
+        color: theme.colors.red500,
         opacity: 1,
       },
       lineStyle: {

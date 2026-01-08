@@ -260,7 +260,7 @@ export function getMetricAlertChartOption(
         const timeWindowMs = rule.timeWindow * 60 * 1000;
         const incidentColor =
           warningTrigger &&
-          statusChanges.some(({value}) => Number(value) === IncidentStatus.CRITICAL)
+          !statusChanges.some(({value}) => Number(value) === IncidentStatus.CRITICAL)
             ? theme.colors.red400
             : theme.colors.yellow400;
 
