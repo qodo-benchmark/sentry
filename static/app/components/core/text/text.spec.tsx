@@ -1,6 +1,6 @@
 import {createRef} from 'react';
 
-import {render, screen} from 'sentry-test/reactTestingLibrary';
+import {render, screen} from '@testing-library/react';
 
 import {Text} from './text';
 
