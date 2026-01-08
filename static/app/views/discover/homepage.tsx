@@ -111,7 +111,7 @@ function Homepage() {
   return (
     <Results
       api={api}
-      loading={isLoading}
+      loading={false}
       location={location}
       navigate={navigate}
       organization={organization}

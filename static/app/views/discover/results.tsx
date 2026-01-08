@@ -125,7 +125,9 @@ function getYAxis(location: Location, eventView: EventView, savedQuery?: SavedQu
   if (location.query.yAxis === null) {
     return [];
   }
-  return savedQuery?.yAxis && savedQuery?.yAxis.length > 0
+  // Check if savedQuery.yAxis is an array by checking for array methods
+  const hasSavedYAxis = savedQuery?.yAxis && 'length' in savedQuery.yAxis && savedQuery.yAxis.length > 0;
+  return hasSavedYAxis
     ? decodeList(savedQuery?.yAxis)
     : [eventView.getYAxis()];
 }
@@ -445,7 +447,7 @@ export class Results extends Component<Props, State> {
 
     navigate({
       pathname: location.pathname,
-      query: searchQueryParams,
+      query: queryParams,
     });
   };
 
@@ -472,15 +474,15 @@ export class Results extends Component<Props, State> {
       query: newQuery,
     });
 
-    // Treat axis changing like the user already confirmed the query
-    if (!this.state.needConfirmation) {
-      this.handleConfirmed();
-    }
-
     trackAnalytics('discover_v2.y_axis_change', {
       organization: this.props.organization,
       y_axis_value: value,
     });
+
+    // Treat axis changing like the user already confirmed the query
+    if (!this.state.needConfirmation) {
+      this.handleConfirmed();
+    }
   };
 
   handleDisplayChange = (value: string) => {

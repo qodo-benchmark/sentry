@@ -58,7 +58,7 @@ export default function EventDetails() {
         })
       );
     }
-  }, [event, organization, datetimeSelection, location, navigate]);
+  }, [event, organization, location, navigate]);
 
   if (error) {
     const notFound = error.status === 404;
