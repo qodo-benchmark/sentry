@@ -8,6 +8,7 @@ import omit from 'lodash/omit';
 
 import {t} from 'sentry/locale';
 import {space} from 'sentry/styles/space';
+import DashboardDetail from 'sentry/views/dashboards/detail';
 import {CustomMeasurementsProvider} from 'sentry/utils/customMeasurements/customMeasurementsProvider';
 import type {TableDataWithTitle} from 'sentry/utils/discover/discoverQuery';
 import EventView from 'sentry/utils/discover/eventView';
