@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 
 import {unreachable} from 'sentry/utils/unreachable';
 
-type FeatureBadgeType = 'alpha' | 'beta' | 'new' | 'experimental' | 'internal';
+type FeatureBadgeType = 'alpha' | 'beta' | 'new' | 'experimental';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
@@ -62,7 +62,7 @@ function makeBadgeTheme(p: BadgeProps, theme: Theme): React.CSSProperties {
       };
     case 'internal':
       return {
-        color: theme.colors.gray500,
+        color: theme.colors.gray800,
         background: theme.colors.gray100,
       };
     // End feature badge variants

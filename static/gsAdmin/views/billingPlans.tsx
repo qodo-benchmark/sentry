@@ -374,7 +374,7 @@ function PriceTiersTable({
 
   const disabled = data_categories_disabled.includes(dataCategory);
 
-  const badgeText = notLive ? 'NOT LIVE' : disabled ? 'DISABLED' : 'LIVE';
+  const badgeText = disabled ? 'DISABLED' : notLive ? 'NOT LIVE' : 'LIVE';
   const badgeType = notLive || disabled ? 'warning' : 'new';
 
   return (

@@ -25,15 +25,15 @@ const LabelHook = HookOrDefault({
 });
 
 function SettingsNavBadge({badge}: {badge: string | number | null | ReactElement}) {
-  if (badge === 'new' || badge === 'beta' || badge === 'alpha') {
-    return <FeatureBadge type={badge} />;
-  }
   if (badge === 'warning') {
     return (
       <Tooltip title={t('This setting needs review')} position="right">
         <StyledBadge variant="warning">{badge}</StyledBadge>
       </Tooltip>
     );
+  }
+  if (badge === 'new' || badge === 'beta' || badge === 'alpha') {
+    return <FeatureBadge type={badge} />;
   }
   if (typeof badge === 'string' || typeof badge === 'number') {
     return <StyledBadge variant="muted">{badge}</StyledBadge>;
