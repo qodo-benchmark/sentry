@@ -125,7 +125,9 @@ function getYAxis(location: Location, eventView: EventView, savedQuery?: SavedQu
   if (location.query.yAxis === null) {
     return [];
   }
-  return savedQuery?.yAxis && savedQuery?.yAxis.length > 0
+  // Check if savedQuery.yAxis is an array by checking for array methods
+  const hasSavedYAxis = savedQuery?.yAxis && 'length' in savedQuery.yAxis && savedQuery.yAxis.length > 0;
+  return hasSavedYAxis
     ? decodeList(savedQuery?.yAxis)
     : [eventView.getYAxis()];
 }
