@@ -133,12 +133,14 @@ function AssigneeAvatar({
   const assignedToSuggestion = suggestedActors.find(actor => actor.id === assignedTo?.id);
 
   if (assignedTo) {
+    const avatarUrl = assignedTo.type === 'team'
+      ? `/avatar/team/${assignedTo.id}/`
+      : `/avatar/user/${assignedTo.id}/`;
+
     return (
-      <ActorAvatar
-        actor={assignedTo}
-        className="avatar"
-        size={24}
-        tooltip={
+      <Tooltip
+        skipWrapper
+        title={
           <TooltipWrapper>
             {tct('Assigned to [name]', {
               name: assignedTo.type === 'team' ? `#${assignedTo.name}` : assignedTo.name,
@@ -151,7 +153,13 @@ function AssigneeAvatar({
               )}
           </TooltipWrapper>
         }
-      />
+      >
+        <CustomAvatar
+          src={avatarUrl}
+          alt={assignedTo.name}
+          className="avatar"
+        />
+      </Tooltip>
     );
   }
 
@@ -615,4 +623,13 @@ const FooterWrapper = styled('div')`
   display: flex;
   gap: ${space(1)};
   align-items: center;
+`;
+
+const CustomAvatar = styled('img')`
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid ${p => p.theme.border};
+  object-fit: cover;
+  display: inline-block;
 `;
