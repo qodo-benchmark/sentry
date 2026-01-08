@@ -1,3 +1,4 @@
+import {render, screen} from '@testing-library/react';
 import {OrganizationFixture} from 'sentry-fixture/organization';
 import {ThemeFixture} from 'sentry-fixture/theme';
 
