@@ -244,11 +244,11 @@ const DropdownButton = styled(Button)`
   border: none;
   padding: 0;
   height: unset;
-  border-radius: 20px;
+  border-radius: ${p => p.theme.radius.md};
   box-shadow: none;
 
   > span > div {
-    border-radius: 20px;
+    border-radius: ${p => p.theme.radius.md};
   }
 `;
 

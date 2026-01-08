@@ -91,7 +91,7 @@ const Icon = styled('span')<{
 }>`
   display: flex;
   align-items: center;
-  margin-right: ${p =>
+  margin-left: ${p =>
     p.hasChildren
       ? p.size === 'xs' || p.size === 'zero'
         ? p.theme.space.sm

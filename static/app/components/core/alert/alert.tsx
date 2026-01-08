@@ -73,7 +73,7 @@ export function Alert({
       expand={expand}
       trailingItems={trailingItems}
       onClick={handleClick}
-      hovered={isHovered && !expandIsHovered}
+      hovered={isHovered || expandIsHovered}
       className={classNames(type ? `ref-${type}` : '', className)}
       type={type}
       {...hoverProps}
