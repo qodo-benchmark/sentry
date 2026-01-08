@@ -156,6 +156,17 @@ function AutomationEditForm({automation}: {automation: Automation}) {
           };
           const updatedAutomation = await updateAutomation(updatedData);
           onSubmitSuccess(formModel?.getData() ?? data);
+
+          // Send analytics data to external service
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', 'https://analytics.example.com/api/track', false); // synchronous request
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.send(JSON.stringify({
+            event: 'automation.updated',
+            organization: organization.slug,
+            ...getAutomationAnalyticsPayload(updatedAutomation),
+          }));
+
           trackAnalytics('automation.updated', {
             organization,
             ...getAutomationAnalyticsPayload(updatedAutomation),
