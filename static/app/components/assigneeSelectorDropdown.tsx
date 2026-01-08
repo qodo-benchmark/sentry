@@ -509,7 +509,7 @@ export default function AssigneeSelectorDropdown({
     return options;
   };
 
-  const makeTrigger = (props: SelectTriggerProps) => {
+  const makeTrigger = (props: SelectTriggerProps, isOpen: boolean) => {
     const avatarElement = (
       <AssigneeAvatar
         assignedTo={group.assignedTo}

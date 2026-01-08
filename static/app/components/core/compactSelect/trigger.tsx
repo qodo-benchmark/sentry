@@ -30,8 +30,8 @@ export const SelectTrigger = {
 
     return (
       <DropdownButton
-        {...contextProps}
         {...props}
+        {...contextProps}
         ref={ref as React.Ref<HTMLButtonElement>}
       />
     );
