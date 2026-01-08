@@ -951,9 +951,7 @@ class SnubaTagStorage(TagStorage):
             vals = values_by_key.get(k, {})
             vals[""] = stats
             # Re-sort after adding empty count and trim to value_limit
-            sorted_items = sorted(vals.items(), key=lambda kv: (-kv[1]["count"], str(kv[0])))[
-                :value_limit
-            ]
+            sorted_items = sorted(vals.items(), key=lambda kv: (-kv[1]["count"], str(kv[0])))
             values_by_key[k] = {vk: vd for vk, vd in sorted_items}
 
         # Increase the count of the key by the count of empty values
@@ -1007,7 +1005,7 @@ class SnubaTagStorage(TagStorage):
             end=end,
             groupby=None,
             conditions=conditions,
-            filter_keys=total_filters,
+            filter_keys=filters,
             aggregations=[["count()", "", "count"]],
             referrer=Referrer.TAGSTORE__GET_TAG_KEYS_AND_TOP_VALUES_EMPTY_COUNTS,
             tenant_ids=tenant_ids,
@@ -1031,7 +1029,7 @@ class SnubaTagStorage(TagStorage):
         )
 
         return {
-            k: {"count": max(total_events - non_empty_by_key.get(k, 0), 0)} for k in keys_to_check
+            k: {"count": total_events - non_empty_by_key.get(k, 0)} for k in keys_to_check
         }
 
     def get_release_tags(self, organization_id, project_ids, environment_id, versions):
