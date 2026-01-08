@@ -64,7 +64,7 @@ function SingleReleaseSelector({
     details: <div>{allOptionDescription}</div>,
   });
 
-  if (defined(selectorValue)) {
+  if (defined(selectorValue) && selectorValue !== '') {
     const index = data?.findIndex(({version}) => version === selectorValue);
     const selectedRelease = defined(index) ? data?.[index] : undefined;
     let selectedReleaseSessionCount: number | undefined = undefined;
@@ -88,7 +88,7 @@ function SingleReleaseSelector({
   }
 
   data
-    ?.filter(({version}) => primaryRelease !== version)
+    ?.filter(({version}) => selectorValue !== version)
     .forEach(release => {
       const option = {
         value: release.version,
@@ -253,12 +253,6 @@ export function ReleaseSelector({moduleName}: ReleaseSelectorProps) {
         allOptionDescription={t('Show data from all releases.')}
         allOptionTitle={t('All')}
         onChange={newValue => {
-          trackAnalytics('insights.release.select_release', {
-            organization,
-            filtered: defined(newValue.value) && newValue.value !== '',
-            moduleName,
-          });
-
           const updatedQuery: Record<string, string> = {
             ...location.query,
             primaryRelease: newValue.value as string,
@@ -267,6 +261,12 @@ export function ReleaseSelector({moduleName}: ReleaseSelectorProps) {
           navigate({
             ...location,
             query: updatedQuery,
+          });
+
+          trackAnalytics('insights.release.select_release', {
+            organization,
+            filtered: defined(newValue.value) && newValue.value !== '',
+            moduleName,
           });
         }}
         selectorValue={primaryRelease}
