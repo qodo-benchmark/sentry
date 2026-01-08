@@ -88,7 +88,7 @@ def add_readable_tag_values(data: Any) -> None:
             for top_device in device_tag["topValues"]:
                 readable_value = get_readable_device_name(top_device["value"])
                 if readable_value:
-                    top_device["readable"] = readable_value
+                    top_device["readable_value"] = readable_value
             break
 
 
