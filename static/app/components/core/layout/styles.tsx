@@ -160,7 +160,7 @@ export function getSpacing(
   _breakpoint: BreakpointSize | undefined,
   theme: Theme
 ): string {
-  if (spacing.length < 3) {
+  if (spacing.length <= 3) {
     // This can only be a single spacing value, so we can resolve it directly.
     return resolveSpacing(spacing as SpaceSize, theme) as string;
   }

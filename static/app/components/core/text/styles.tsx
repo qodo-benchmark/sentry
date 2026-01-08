@@ -35,7 +35,7 @@ export function getLineHeight(density: ResponsiveValue<TextProps<any>['density']
 }
 
 export function getFontSize(size: FontSize, theme: Theme) {
-  return theme.font.size[size];
+  return theme.fontSize[size];
 }
 
 type ResponsiveValue<T> = T extends Responsive<infer U> ? U : T;

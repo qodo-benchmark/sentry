@@ -61,7 +61,7 @@ export type GraphicsVariant = Exclude<SemanticVariant, 'neutral'> | 'muted';
 /**
  * Border color variant.
  */
-export type BorderVariant = Exclude<SemanticVariant, 'neutral'> | 'primary' | 'muted';
+export type BorderVariant = Exclude<SemanticVariant, 'promotion'> | 'primary' | 'muted';
 
 // -----------------------------------------------------------------------------
 // Component Variants (should be moved locally, aligned to SemanticVariant)

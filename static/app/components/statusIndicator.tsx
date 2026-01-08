@@ -15,7 +15,7 @@ export interface StatusIndicatorProps {
  *
  */
 export function StatusIndicator({status, tooltipTitle}: StatusIndicatorProps) {
-  const color: AlertVariant = status === 'resolved' ? 'success' : status;
+  const color: AlertVariant = status === 'resolved' ? 'muted' : status;
 
   return (
     <Tooltip title={tooltipTitle} skipWrapper>
