@@ -1039,8 +1039,8 @@ const TraceStylingWrapper = styled('div')`
         --pattern-even: ${p => p.theme.colors.yellow400};
       }
       &.occurence {
-        --pattern-odd: ${p => p.theme.colors.blue500};
-        --pattern-even: ${p => p.theme.colors.blue400};
+        --pattern-odd: ${p => p.theme.colors.blue400};
+        --pattern-even: ${p => p.theme.colors.blue500};
       }
 
       &.profile {
@@ -1081,8 +1081,8 @@ const TraceStylingWrapper = styled('div')`
         --pattern-even: ${p => p.theme.colors.yellow400};
       }
       &.occurence {
-        --pattern-odd: ${p => p.theme.colors.blue500};
-        --pattern-even: ${p => p.theme.colors.blue400};
+        --pattern-odd: ${p => p.theme.colors.blue400};
+        --pattern-even: ${p => p.theme.colors.blue500};
       }
 
       &.profile {
