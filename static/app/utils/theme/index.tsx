@@ -1,9 +1,2 @@
-export type {
-  Color,
-  ColorOrAlias,
-  FormSize,
-  IconSize,
-  StrictCSSObject,
-  SentryTheme as Theme,
-  SentryTheme as DO_NOT_USE_ChonkTheme,
-} from './theme';
+export type * from './types';
+export type {Color, ColorOrAlias, StrictCSSObject, SentryTheme as Theme} from './theme';
